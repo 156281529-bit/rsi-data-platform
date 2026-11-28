@@ -1,0 +1,138 @@
+{
+  "case_id": 3,
+  "task_id": "arc184_c",
+  "title": "案例 3 · arc184_c",
+  "input": "6\n0 2 3 5 7 8",
+  "expected": "4",
+  "previous_output": "5",
+  "adjustment": "按移位余数 mod 4 确定奇数位置，剩余偶数位置除二递归。",
+  "why": "基线仅按最低置位的位置奇偶判断山折，漏掉同层折痕交替的方向。",
+  "limitation": "",
+  "input_source": "原题公开样例或独立手算反例",
+  "human_role": "负责人确认固定判题→公开观测→匹配经验→修订一次→复核的结构；算法候选由 AI 辅助准备。",
+  "formal_history": {
+    "before_passed": 1,
+    "before_reached": 2,
+    "after_passed": 42,
+    "after_total": 42,
+    "source": "历史 Linux 固定判题回执，当前公开重放不重判隐藏组"
+  },
+  "schema": "ten-case-frontend-v1",
+  "run_endpoint": "/api/cases/3/run",
+  "panels": [
+    "input",
+    "adjustment",
+    "result",
+    "why"
+  ],
+  "flow": [
+    "固定公开输入",
+    "运行原程序",
+    "人工确认调整",
+    "应用修订",
+    "同输入复核"
+  ],
+  "id": "@week4.frontend/CASE_3",
+  "name": "CASE_3",
+  "type": "flow",
+  "platform": "frontend",
+  "params": [
+    {
+      "name": "caseNumber",
+      "type": "number",
+      "notnull": true
+    }
+  ],
+  "results": [
+    {
+      "name": "result",
+      "type": "any",
+      "notnull": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "VALIDATE",
+      "type": "event",
+      "title": "校验案例编号",
+      "reference": "@week4.cases/VALIDATE",
+      "params": [
+        {
+          "name": "caseNumber",
+          "type": "number",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "name": "caseNumber",
+          "type": "number",
+          "notnull": true
+        }
+      ]
+    },
+    {
+      "id": "CALL",
+      "type": "event",
+      "title": "调用原后端流程",
+      "reference": "@week4.cases/CALL_BACKEND",
+      "params": [
+        {
+          "name": "caseNumber",
+          "type": "number",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "name": "result",
+          "type": "any",
+          "notnull": true
+        }
+      ]
+    },
+    {
+      "id": "VERIFY",
+      "type": "event",
+      "title": "复核并展示",
+      "reference": "@week4.cases/VERIFY",
+      "params": [
+        {
+          "name": "result",
+          "type": "any",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "name": "result",
+          "type": "any",
+          "notnull": true
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "VALIDATE",
+      "condition": "true"
+    },
+    {
+      "source": "VALIDATE",
+      "target": "CALL",
+      "condition": "true"
+    },
+    {
+      "source": "CALL",
+      "target": "VERIFY",
+      "condition": "true"
+    },
+    {
+      "source": "VERIFY",
+      "target": "end",
+      "condition": "true"
+    }
+  ],
+  "async": true
+}

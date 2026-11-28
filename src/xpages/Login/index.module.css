@@ -1,0 +1,45 @@
+.div {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 1px solid #dce4ed;
+  background: #fff;
+  color: #142538;
+}
+
+.div h1 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.div p, .receipt p {
+  margin: 4px 0 0;
+}
+
+.divButton0 {
+  flex-shrink: 0;
+}
+
+.receipt, .error {
+  margin: 0;
+  padding: 10px 24px;
+}
+
+.receipt {
+  color: #12452e;
+  background: #e8f6ed;
+  border-bottom: 1px solid #bbdfc8;
+}
+
+.receipt small {
+  overflow-wrap: anywhere;
+}
+
+.error {
+  color: #8a2020;
+  background: #fff0ed;
+}
+

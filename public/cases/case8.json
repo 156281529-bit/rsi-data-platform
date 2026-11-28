@@ -1,0 +1,138 @@
+{
+  "case_id": 8,
+  "task_id": "arc188_d",
+  "title": "案例 8 · arc188_d",
+  "input": "15\n5 16 1 12 30 20 4 13 9 8 24 21 26 28 17\n-1 -1 6 -1 -1 -1 -1 -1 -1 -1 -1 29 -1 -1 -1",
+  "expected": "758094847",
+  "previous_output": "231709392",
+  "adjustment": "把固定边收缩成单色或混色路径，拒绝单色闭环，计算合法成环的排列数。",
+  "why": "基线仅禁止数值相邻的配对，没有检查一圈中间项大小关系是否矛盾。",
+  "limitation": "",
+  "input_source": "原题公开样例或独立手算反例",
+  "human_role": "负责人确认固定判题→公开观测→匹配经验→修订一次→复核的结构；算法候选由 AI 辅助准备。",
+  "formal_history": {
+    "before_passed": 1,
+    "before_reached": 2,
+    "after_passed": 42,
+    "after_total": 42,
+    "source": "历史 Linux 固定判题回执，当前公开重放不重判隐藏组"
+  },
+  "schema": "ten-case-frontend-v1",
+  "run_endpoint": "/api/cases/8/run",
+  "panels": [
+    "input",
+    "adjustment",
+    "result",
+    "why"
+  ],
+  "flow": [
+    "固定公开输入",
+    "运行原程序",
+    "人工确认调整",
+    "应用修订",
+    "同输入复核"
+  ],
+  "id": "@week4.frontend/CASE_8",
+  "name": "CASE_8",
+  "type": "flow",
+  "platform": "frontend",
+  "params": [
+    {
+      "name": "caseNumber",
+      "type": "number",
+      "notnull": true
+    }
+  ],
+  "results": [
+    {
+      "name": "result",
+      "type": "any",
+      "notnull": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "VALIDATE",
+      "type": "event",
+      "title": "校验案例编号",
+      "reference": "@week4.cases/VALIDATE",
+      "params": [
+        {
+          "name": "caseNumber",
+          "type": "number",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "name": "caseNumber",
+          "type": "number",
+          "notnull": true
+        }
+      ]
+    },
+    {
+      "id": "CALL",
+      "type": "event",
+      "title": "调用原后端流程",
+      "reference": "@week4.cases/CALL_BACKEND",
+      "params": [
+        {
+          "name": "caseNumber",
+          "type": "number",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "name": "result",
+          "type": "any",
+          "notnull": true
+        }
+      ]
+    },
+    {
+      "id": "VERIFY",
+      "type": "event",
+      "title": "复核并展示",
+      "reference": "@week4.cases/VERIFY",
+      "params": [
+        {
+          "name": "result",
+          "type": "any",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "name": "result",
+          "type": "any",
+          "notnull": true
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "VALIDATE",
+      "condition": "true"
+    },
+    {
+      "source": "VALIDATE",
+      "target": "CALL",
+      "condition": "true"
+    },
+    {
+      "source": "CALL",
+      "target": "VERIFY",
+      "condition": "true"
+    },
+    {
+      "source": "VERIFY",
+      "target": "end",
+      "condition": "true"
+    }
+  ],
+  "async": true
+}

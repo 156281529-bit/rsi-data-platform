@@ -1,44 +1,37 @@
-# rsi-data-platform
+# 我的前端项目 · rsi-data-platform
 
-第四周任务 4.2 的独立前端项目，提交者 156281529-bit。
-页面展示人工确认的流程画布，并通过实际后端调用重放十题、呈现每题诊断、分支及正式判分记录。
+在提供的 ymxiong/rsi-flow-platform 原 Next.js、Redux 和 @horsecoder/flow 项目中加入 /cases 页面。
+保留原 app、src、登录页、ReduxProvider、前端流程引擎及画布依赖。
+后端项目 https://github.com/156281529-bit/rsi-data-spring-boot 。
 
-## 配套项目
+## 十条案例
 
-- 后端项目 https://github.com/156281529-bit/rsi-data-spring-boot
-- 完整实验与十四道正式修复 https://github.com/156281529-bit/evoagentbench-qwen35plus/tree/main/week4-2
+public/cases/case1.json—case10.json 是调整后的前端流程定义。
+每个 JSON 定义编号校验、调用原后端和结果复核三个节点，由提供的 @horsecoder/flow load/register/run 实际执行。
+页面展示公开输入、人工参与调整、原程序与修订程序实际输出，以及为什么出现该结果。
+点击“运行全部 10 条”，应显示 10/10。
 
-## 环境与启动
+## 启动
 
-需要 Node.js 20.9+、npm 和访问 npm registry 的网络。实际构建版本为 Node.js 24.22.3、Next.js 16.2.6。
-先按后端仓库的 README 构建并运行 python start.py，确认 39914 和 39915 已启动。
+需要 Node.js 20.9+、npm，先启动后端的 python start-cases.py。
 
 ```sh
 git clone https://github.com/156281529-bit/rsi-data-platform.git
 cd rsi-data-platform
-npm ci
+npm install
 npm run build
 npm start
 ```
 
-打开 http://127.0.0.1:3000 ，首页进入原生模式画布。
-点击“运行 10 题”后，页面通过同源 API 调用后端，返回十个独立原生调用号。
-原冻结批的历史 Linux 正式判分为 8/10，另两题显示失败和人工分支。
-页面重跑公开程序，隐藏组正式分数来自与代码哈希绑定的历史回执。
+默认访问 http://127.0.0.1:3000/cases 。后端地址由 CASE_BACKEND_URL 配置，默认 http://127.0.0.1:39915。
+前端同源 API 转发至原后端 /api/engine/flow，不在浏览器中保存模型密钥。
+公开重放无需调用模型。内部 SDK 二进制不在本仓库上传。
 
-## 后端地址
+前端框架实现沿用提供的 @horsecoder/flow 与 visual-core 0.3.12，未修改实现。
+vendor/visual-core 中为原项目已发布的前端组件及类型，保留原 package 元信息。
+后端 analysis/why1.md—why10.md 和 case-workbench/results/result1.json—result10.json 逐条配对说明。
+本次移除了构建期 Google 字体下载依赖，并保留原 Redux 页面布局。
 
-服务端默认连接 http://127.0.0.1:39915。
-如在不同机器部署，配置环境变量 RSI_RUNNER_URL 为可达的 Python 执行器地址，然后启动或重新构建本项目。
-不要将模型密钥写入前端环境变量。
+## 本轮验收
 
-## 编排框架与来源
-
-vendor/visual-core 收录原 visual-core 0.3.12 的发布代码和类型定义。
-来源为 https://github.com/ymxiong/rsi-flow-visual ，提交 43b8f53a7c77cbc6ea5f655820dfbe9336cb4452。
-框架实现未修改。业务画布与调用页面在 app/context-repair。
-前端 SDD 的类型、事件、接口契约及错误处理原则作为参考，本项目沿用 Next.js App Router。
-
-node_modules、.next 和构建缓存不入库。锁文件及兼容原画布 peer dependency 的 .npmrc 已收录。
-此前生产构建与实际后端调用已通过，但完全无缓存的 npm ci 尚未完成验证。
-
+2026 年 11 月 28 日原项目 npm run build 及页面实际点击十条运行通过，显示 10/10。构建复用了同版本本机依赖，完全无缓存安装尚未验证。当前 TypeScript 检查覆盖实际 app 入口及导入依赖，保留但未接入的上游模板组件存在缺失生成模型，未列入本次案例验收。

@@ -1,0 +1,138 @@
+{
+  "case_id": 5,
+  "task_id": "arc186_c",
+  "title": "案例 5 · arc186_c",
+  "input": "1\n2 2\n3 1\n9 8\n",
+  "expected": "0",
+  "previous_output": "1",
+  "adjustment": "降序扫描容量分界，堆维护前部最小购置成本，后部累加正收益。",
+  "why": "只对正的 V−P 排序会忽略无法兑现的 M−1 个最大容量箱子及其买入成本。",
+  "limitation": "",
+  "input_source": "原题公开样例或独立手算反例",
+  "human_role": "负责人确认固定判题→公开观测→匹配经验→修订一次→复核的结构；算法候选由 AI 辅助准备。",
+  "formal_history": {
+    "before_passed": 1,
+    "before_reached": 2,
+    "after_passed": 2,
+    "after_total": 2,
+    "source": "历史 Linux 固定判题回执，当前公开重放不重判隐藏组"
+  },
+  "schema": "ten-case-frontend-v1",
+  "run_endpoint": "/api/cases/5/run",
+  "panels": [
+    "input",
+    "adjustment",
+    "result",
+    "why"
+  ],
+  "flow": [
+    "固定公开输入",
+    "运行原程序",
+    "人工确认调整",
+    "应用修订",
+    "同输入复核"
+  ],
+  "id": "@week4.frontend/CASE_5",
+  "name": "CASE_5",
+  "type": "flow",
+  "platform": "frontend",
+  "params": [
+    {
+      "name": "caseNumber",
+      "type": "number",
+      "notnull": true
+    }
+  ],
+  "results": [
+    {
+      "name": "result",
+      "type": "any",
+      "notnull": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "VALIDATE",
+      "type": "event",
+      "title": "校验案例编号",
+      "reference": "@week4.cases/VALIDATE",
+      "params": [
+        {
+          "name": "caseNumber",
+          "type": "number",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "name": "caseNumber",
+          "type": "number",
+          "notnull": true
+        }
+      ]
+    },
+    {
+      "id": "CALL",
+      "type": "event",
+      "title": "调用原后端流程",
+      "reference": "@week4.cases/CALL_BACKEND",
+      "params": [
+        {
+          "name": "caseNumber",
+          "type": "number",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "name": "result",
+          "type": "any",
+          "notnull": true
+        }
+      ]
+    },
+    {
+      "id": "VERIFY",
+      "type": "event",
+      "title": "复核并展示",
+      "reference": "@week4.cases/VERIFY",
+      "params": [
+        {
+          "name": "result",
+          "type": "any",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "name": "result",
+          "type": "any",
+          "notnull": true
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "VALIDATE",
+      "condition": "true"
+    },
+    {
+      "source": "VALIDATE",
+      "target": "CALL",
+      "condition": "true"
+    },
+    {
+      "source": "CALL",
+      "target": "VERIFY",
+      "condition": "true"
+    },
+    {
+      "source": "VERIFY",
+      "target": "end",
+      "condition": "true"
+    }
+  ],
+  "async": true
+}
