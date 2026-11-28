@@ -11,7 +11,10 @@ async function forward(request: NextRequest, method: "GET" | "POST") {
     const response = method === "POST"
       ? await fetch(endpoint + "/api/engine/flow", {method: "POST", cache: "no-store",
           headers: {"Content-Type": "application/json"},
-          body: JSON.stringify({flowId: `@week4.cases/CASE_${number}`, params: {}})})
+          body: JSON.stringify({
+            flowId: `@com.horsecoder.common.whuTalent.dataTesting.core/FLOW_CASE_${number}`,
+            params: {structure: JSON.stringify({caseNumber: number})},
+          })})
       : await fetch(endpoint + path, {cache: "no-store"});
     if (method === "POST" && response.ok) {
       const envelope = await response.json();
@@ -22,7 +25,7 @@ async function forward(request: NextRequest, method: "GET" | "POST") {
     return new Response(await response.text(), {status: response.status,
       headers: {"Content-Type": "application/json; charset=utf-8"}});
   } catch {
-    return Response.json({error: "后端不可达，请先在 rsi-data-spring-boot 运行 python start.py"}, {status: 503});
+    return Response.json({error: "后端不可达，请先在 rsi-data-spring-boot 运行 python start-cases.py"}, {status: 503});
   }
 }
 export function GET(request: NextRequest) {return forward(request, "GET");}

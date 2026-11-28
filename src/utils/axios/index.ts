@@ -1,4 +1,4 @@
-import axios, { type AxiosResponse } from 'axios';
+import axios from 'axios';
 import qs from 'qs';
 import type { StandardAxiosInstance, StandardResponse } from './type';
 
@@ -38,9 +38,9 @@ instance.interceptors.request.use(
     },
 );
 instance.interceptors.response.use(
-    (value: AxiosResponse<StandardResponse>) => {
+    (value: { data: StandardResponse }) => {
       if (value.data && value.data.result) {
-        return value.data as unknown as AxiosResponse<StandardResponse>;
+        return value.data;
       }
       return Promise.reject(value);
     },
