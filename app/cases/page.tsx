@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import styles from "./page.module.css";
 import {runFrontendCase} from "./flow";
 
@@ -71,6 +72,7 @@ export default function Cases() {
         <section><h3>公开输入与期望</h3><pre>{current.input}</pre>
           <p>期望输出</p><pre>{current.expected}</pre></section>
         <section><h3>人工参与的调整</h3><p>{current.adjustment}</p>
+          <Link href={`/cases/canvas?case=${selected}`}>打开案例流程画布</Link>
           <a href={`/cases/case${selected}.json`} download>前端 case{selected}.json</a>
           <a href={`/api/cases/${selected}`} target="_blank" rel="noreferrer">后端 case{selected}.json</a>
         </section>

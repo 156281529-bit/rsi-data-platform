@@ -1,0 +1,927 @@
+{
+  "checkedAt": "2026-12-03T10:05:44.123Z",
+  "browser": "Microsoft Edge",
+  "caseNumber": 6,
+  "fixedCaseRegression": {
+    "passed": true,
+    "invocation": "86cfde7e-1268-4762-8cfe-d6b143389b71"
+  },
+  "original": {
+    "http": 200,
+    "request": {
+      "caseNumber": 6,
+      "flow": {
+        "id": "@week5.generated/W5_b58853a3892b43e6a133239570cd011f",
+        "name": "W5_b58853a3892b43e6a133239570cd011f",
+        "type": "flow",
+        "title": "案例 6 · arc186_d",
+        "params": [
+          {
+            "name": "structure",
+            "type": "String",
+            "notnull": true
+          },
+          {
+            "name": "expected",
+            "type": "String",
+            "notnull": true
+          },
+          {
+            "name": "experience",
+            "type": "String",
+            "notnull": true
+          }
+        ],
+        "results": [
+          {
+            "name": "baselineReceipt",
+            "type": "String",
+            "notnull": true
+          },
+          {
+            "name": "candidateReceipt",
+            "type": "String",
+            "notnull": true
+          },
+          {
+            "name": "verification",
+            "type": "String",
+            "notnull": true
+          }
+        ],
+        "nodes": [
+          {
+            "id": "WEEK5_RUN_BASELINE",
+            "type": "flow",
+            "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_RUN_BASELINE",
+            "title": "运行原程序",
+            "params": [
+              {
+                "name": "structure",
+                "type": "String",
+                "notnull": true
+              }
+            ],
+            "results": [
+              {
+                "name": "baselineReceipt",
+                "type": "String",
+                "notnull": true
+              }
+            ]
+          },
+          {
+            "id": "WEEK5_MATCH_EXPERIENCE",
+            "type": "flow",
+            "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_MATCH_EXPERIENCE",
+            "title": "匹配经验",
+            "params": [
+              {
+                "name": "baselineReceipt",
+                "type": "String",
+                "notnull": true
+              },
+              {
+                "name": "expected",
+                "type": "String",
+                "notnull": true
+              },
+              {
+                "name": "experience",
+                "type": "String",
+                "notnull": true
+              }
+            ],
+            "results": [
+              {
+                "name": "experienceNote",
+                "type": "String",
+                "notnull": true
+              }
+            ]
+          },
+          {
+            "id": "WEEK5_RUN_CANDIDATE",
+            "type": "flow",
+            "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_RUN_CANDIDATE",
+            "title": "运行修订",
+            "params": [
+              {
+                "name": "structure",
+                "type": "String",
+                "notnull": true
+              }
+            ],
+            "results": [
+              {
+                "name": "candidateReceipt",
+                "type": "String",
+                "notnull": true
+              }
+            ]
+          },
+          {
+            "id": "WEEK5_VERIFY",
+            "type": "flow",
+            "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_VERIFY",
+            "title": "复核输出",
+            "params": [
+              {
+                "name": "baselineReceipt",
+                "type": "String",
+                "notnull": true
+              },
+              {
+                "name": "candidateReceipt",
+                "type": "String",
+                "notnull": true
+              },
+              {
+                "name": "expected",
+                "type": "String",
+                "notnull": true
+              }
+            ],
+            "results": [
+              {
+                "name": "verification",
+                "type": "String",
+                "notnull": true
+              }
+            ]
+          }
+        ],
+        "routes": [
+          {
+            "source": "start",
+            "target": "WEEK5_RUN_BASELINE",
+            "condition": "true"
+          },
+          {
+            "source": "WEEK5_RUN_BASELINE",
+            "target": "WEEK5_MATCH_EXPERIENCE",
+            "condition": "true"
+          },
+          {
+            "source": "WEEK5_MATCH_EXPERIENCE",
+            "target": "WEEK5_RUN_CANDIDATE",
+            "condition": "true"
+          },
+          {
+            "source": "WEEK5_RUN_CANDIDATE",
+            "target": "WEEK5_VERIFY",
+            "condition": "true"
+          },
+          {
+            "source": "WEEK5_VERIFY",
+            "target": "end",
+            "condition": "true"
+          }
+        ]
+      }
+    },
+    "response": {
+      "candidateReceipt": {
+        "output": "2",
+        "mode": "live_rsi_flow",
+        "side": "after",
+        "invocation": "1c1e083c-b9bd-4c46-a6fd-f8d605eeca58",
+        "case_id": 6,
+        "task_id": "arc186_d",
+        "backend_node": "WEEK5_RUN_CANDIDATE"
+      },
+      "baselineReceipt": {
+        "output": "3",
+        "mode": "live_rsi_flow",
+        "side": "before",
+        "invocation": "70250c21-b519-47ca-ba61-5cc08e620074",
+        "case_id": 6,
+        "task_id": "arc186_d",
+        "backend_node": "WEEK5_RUN_BASELINE"
+      },
+      "verification": {
+        "before": "3",
+        "expected": "2",
+        "after": "2",
+        "passed": true
+      },
+      "flowId": "@week5.generated/W5_b58853a3892b43e6a133239570cd011f",
+      "flow": {
+        "id": "@week5.generated/W5_b58853a3892b43e6a133239570cd011f",
+        "name": "W5_b58853a3892b43e6a133239570cd011f",
+        "type": "flow",
+        "title": "案例 6 · arc186_d",
+        "params": [
+          {
+            "name": "structure",
+            "type": "String",
+            "notnull": true
+          },
+          {
+            "name": "expected",
+            "type": "String",
+            "notnull": true
+          },
+          {
+            "name": "experience",
+            "type": "String",
+            "notnull": true
+          }
+        ],
+        "results": [
+          {
+            "name": "baselineReceipt",
+            "type": "String",
+            "notnull": true
+          },
+          {
+            "name": "candidateReceipt",
+            "type": "String",
+            "notnull": true
+          },
+          {
+            "name": "verification",
+            "type": "String",
+            "notnull": true
+          }
+        ],
+        "nodes": [
+          {
+            "id": "WEEK5_RUN_BASELINE",
+            "type": "flow",
+            "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_RUN_BASELINE",
+            "title": "运行原程序",
+            "params": [
+              {
+                "name": "structure",
+                "type": "String",
+                "notnull": true
+              }
+            ],
+            "results": [
+              {
+                "name": "baselineReceipt",
+                "type": "String",
+                "notnull": true
+              }
+            ]
+          },
+          {
+            "id": "WEEK5_MATCH_EXPERIENCE",
+            "type": "flow",
+            "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_MATCH_EXPERIENCE",
+            "title": "匹配经验",
+            "params": [
+              {
+                "name": "baselineReceipt",
+                "type": "String",
+                "notnull": true
+              },
+              {
+                "name": "expected",
+                "type": "String",
+                "notnull": true
+              },
+              {
+                "name": "experience",
+                "type": "String",
+                "notnull": true
+              }
+            ],
+            "results": [
+              {
+                "name": "experienceNote",
+                "type": "String",
+                "notnull": true
+              }
+            ]
+          },
+          {
+            "id": "WEEK5_RUN_CANDIDATE",
+            "type": "flow",
+            "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_RUN_CANDIDATE",
+            "title": "运行修订",
+            "params": [
+              {
+                "name": "structure",
+                "type": "String",
+                "notnull": true
+              }
+            ],
+            "results": [
+              {
+                "name": "candidateReceipt",
+                "type": "String",
+                "notnull": true
+              }
+            ]
+          },
+          {
+            "id": "WEEK5_VERIFY",
+            "type": "flow",
+            "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_VERIFY",
+            "title": "复核输出",
+            "params": [
+              {
+                "name": "baselineReceipt",
+                "type": "String",
+                "notnull": true
+              },
+              {
+                "name": "candidateReceipt",
+                "type": "String",
+                "notnull": true
+              },
+              {
+                "name": "expected",
+                "type": "String",
+                "notnull": true
+              }
+            ],
+            "results": [
+              {
+                "name": "verification",
+                "type": "String",
+                "notnull": true
+              }
+            ]
+          }
+        ],
+        "routes": [
+          {
+            "source": "start",
+            "target": "WEEK5_RUN_BASELINE",
+            "condition": "true"
+          },
+          {
+            "source": "WEEK5_RUN_BASELINE",
+            "target": "WEEK5_MATCH_EXPERIENCE",
+            "condition": "true"
+          },
+          {
+            "source": "WEEK5_MATCH_EXPERIENCE",
+            "target": "WEEK5_RUN_CANDIDATE",
+            "condition": "true"
+          },
+          {
+            "source": "WEEK5_RUN_CANDIDATE",
+            "target": "WEEK5_VERIFY",
+            "condition": "true"
+          },
+          {
+            "source": "WEEK5_VERIFY",
+            "target": "end",
+            "condition": "true"
+          }
+        ]
+      },
+      "order": [
+        "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_RUN_BASELINE",
+        "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_MATCH_EXPERIENCE",
+        "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_RUN_CANDIDATE",
+        "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_VERIFY"
+      ],
+      "executedSkills": [
+        "WEEK5_RUN_BASELINE",
+        "WEEK5_MATCH_EXPERIENCE",
+        "WEEK5_RUN_CANDIDATE",
+        "WEEK5_VERIFY"
+      ],
+      "executionId": "52a876bf-fdfd-4e8b-9d09-0647736627d5",
+      "caseNumber": 6
+    }
+  },
+  "edited": {
+    "http": 200,
+    "request": {
+      "caseNumber": 6,
+      "flow": {
+        "id": "@week5.generated/W5_fe77c174fa8d4f4da41b224533cdbe99",
+        "name": "W5_fe77c174fa8d4f4da41b224533cdbe99",
+        "type": "flow",
+        "title": "案例 6 · arc186_d",
+        "params": [
+          {
+            "name": "structure",
+            "type": "String",
+            "notnull": true
+          },
+          {
+            "name": "expected",
+            "type": "String",
+            "notnull": true
+          },
+          {
+            "name": "experience",
+            "type": "String",
+            "notnull": true
+          }
+        ],
+        "results": [
+          {
+            "name": "baselineReceipt",
+            "type": "String",
+            "notnull": true
+          },
+          {
+            "name": "candidateReceipt",
+            "type": "String",
+            "notnull": true
+          },
+          {
+            "name": "verification",
+            "type": "String",
+            "notnull": true
+          }
+        ],
+        "nodes": [
+          {
+            "id": "WEEK5_RUN_BASELINE",
+            "type": "flow",
+            "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_RUN_BASELINE",
+            "title": "运行原程序",
+            "params": [
+              {
+                "name": "structure",
+                "type": "String",
+                "notnull": true
+              }
+            ],
+            "results": [
+              {
+                "name": "baselineReceipt",
+                "type": "String",
+                "notnull": true
+              }
+            ]
+          },
+          {
+            "id": "WEEK5_RUN_CANDIDATE",
+            "type": "flow",
+            "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_RUN_CANDIDATE",
+            "title": "运行修订",
+            "params": [
+              {
+                "name": "structure",
+                "type": "String",
+                "notnull": true
+              }
+            ],
+            "results": [
+              {
+                "name": "candidateReceipt",
+                "type": "String",
+                "notnull": true
+              }
+            ]
+          },
+          {
+            "id": "WEEK5_VERIFY",
+            "type": "flow",
+            "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_VERIFY",
+            "title": "复核输出",
+            "params": [
+              {
+                "name": "baselineReceipt",
+                "type": "String",
+                "notnull": true
+              },
+              {
+                "name": "candidateReceipt",
+                "type": "String",
+                "notnull": true
+              },
+              {
+                "name": "expected",
+                "type": "String",
+                "notnull": true
+              }
+            ],
+            "results": [
+              {
+                "name": "verification",
+                "type": "String",
+                "notnull": true
+              }
+            ]
+          },
+          {
+            "id": "WEEK5_SUMMARIZE",
+            "type": "flow",
+            "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_SUMMARIZE",
+            "title": "生成摘要",
+            "params": [
+              {
+                "name": "verification",
+                "type": "String",
+                "notnull": true
+              }
+            ],
+            "results": [
+              {
+                "name": "summary",
+                "type": "String",
+                "notnull": true
+              }
+            ]
+          }
+        ],
+        "routes": [
+          {
+            "source": "start",
+            "target": "WEEK5_RUN_BASELINE",
+            "condition": "true"
+          },
+          {
+            "source": "WEEK5_RUN_BASELINE",
+            "target": "WEEK5_RUN_CANDIDATE",
+            "condition": "true"
+          },
+          {
+            "source": "WEEK5_RUN_CANDIDATE",
+            "target": "WEEK5_VERIFY",
+            "condition": "true"
+          },
+          {
+            "source": "WEEK5_VERIFY",
+            "target": "WEEK5_SUMMARIZE",
+            "condition": "true"
+          },
+          {
+            "source": "WEEK5_SUMMARIZE",
+            "target": "end",
+            "condition": "true"
+          }
+        ]
+      }
+    },
+    "response": {
+      "candidateReceipt": {
+        "output": "2",
+        "mode": "live_rsi_flow",
+        "side": "after",
+        "invocation": "8a83175b-c105-4c29-bd8d-8256aff1eb78",
+        "case_id": 6,
+        "task_id": "arc186_d",
+        "backend_node": "WEEK5_RUN_CANDIDATE"
+      },
+      "baselineReceipt": {
+        "output": "3",
+        "mode": "live_rsi_flow",
+        "side": "before",
+        "invocation": "78d8f4fc-11b9-4d91-b856-73d09935fa6f",
+        "case_id": 6,
+        "task_id": "arc186_d",
+        "backend_node": "WEEK5_RUN_BASELINE"
+      },
+      "verification": {
+        "before": "3",
+        "expected": "2",
+        "after": "2",
+        "passed": true
+      },
+      "flowId": "@week5.generated/W5_fe77c174fa8d4f4da41b224533cdbe99",
+      "flow": {
+        "id": "@week5.generated/W5_fe77c174fa8d4f4da41b224533cdbe99",
+        "name": "W5_fe77c174fa8d4f4da41b224533cdbe99",
+        "type": "flow",
+        "title": "案例 6 · arc186_d",
+        "params": [
+          {
+            "name": "structure",
+            "type": "String",
+            "notnull": true
+          },
+          {
+            "name": "expected",
+            "type": "String",
+            "notnull": true
+          },
+          {
+            "name": "experience",
+            "type": "String",
+            "notnull": true
+          }
+        ],
+        "results": [
+          {
+            "name": "baselineReceipt",
+            "type": "String",
+            "notnull": true
+          },
+          {
+            "name": "candidateReceipt",
+            "type": "String",
+            "notnull": true
+          },
+          {
+            "name": "verification",
+            "type": "String",
+            "notnull": true
+          }
+        ],
+        "nodes": [
+          {
+            "id": "WEEK5_RUN_BASELINE",
+            "type": "flow",
+            "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_RUN_BASELINE",
+            "title": "运行原程序",
+            "params": [
+              {
+                "name": "structure",
+                "type": "String",
+                "notnull": true
+              }
+            ],
+            "results": [
+              {
+                "name": "baselineReceipt",
+                "type": "String",
+                "notnull": true
+              }
+            ]
+          },
+          {
+            "id": "WEEK5_RUN_CANDIDATE",
+            "type": "flow",
+            "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_RUN_CANDIDATE",
+            "title": "运行修订",
+            "params": [
+              {
+                "name": "structure",
+                "type": "String",
+                "notnull": true
+              }
+            ],
+            "results": [
+              {
+                "name": "candidateReceipt",
+                "type": "String",
+                "notnull": true
+              }
+            ]
+          },
+          {
+            "id": "WEEK5_VERIFY",
+            "type": "flow",
+            "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_VERIFY",
+            "title": "复核输出",
+            "params": [
+              {
+                "name": "baselineReceipt",
+                "type": "String",
+                "notnull": true
+              },
+              {
+                "name": "candidateReceipt",
+                "type": "String",
+                "notnull": true
+              },
+              {
+                "name": "expected",
+                "type": "String",
+                "notnull": true
+              }
+            ],
+            "results": [
+              {
+                "name": "verification",
+                "type": "String",
+                "notnull": true
+              }
+            ]
+          },
+          {
+            "id": "WEEK5_SUMMARIZE",
+            "type": "flow",
+            "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_SUMMARIZE",
+            "title": "生成摘要",
+            "params": [
+              {
+                "name": "verification",
+                "type": "String",
+                "notnull": true
+              }
+            ],
+            "results": [
+              {
+                "name": "summary",
+                "type": "String",
+                "notnull": true
+              }
+            ]
+          }
+        ],
+        "routes": [
+          {
+            "source": "start",
+            "target": "WEEK5_RUN_BASELINE",
+            "condition": "true"
+          },
+          {
+            "source": "WEEK5_RUN_BASELINE",
+            "target": "WEEK5_RUN_CANDIDATE",
+            "condition": "true"
+          },
+          {
+            "source": "WEEK5_RUN_CANDIDATE",
+            "target": "WEEK5_VERIFY",
+            "condition": "true"
+          },
+          {
+            "source": "WEEK5_VERIFY",
+            "target": "WEEK5_SUMMARIZE",
+            "condition": "true"
+          },
+          {
+            "source": "WEEK5_SUMMARIZE",
+            "target": "end",
+            "condition": "true"
+          }
+        ]
+      },
+      "order": [
+        "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_RUN_BASELINE",
+        "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_RUN_CANDIDATE",
+        "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_VERIFY",
+        "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_SUMMARIZE"
+      ],
+      "executedSkills": [
+        "WEEK5_RUN_BASELINE",
+        "WEEK5_RUN_CANDIDATE",
+        "WEEK5_VERIFY",
+        "WEEK5_SUMMARIZE"
+      ],
+      "executionId": "ad8fc5dc-030d-4030-94d3-e2bb835ca8f7",
+      "caseNumber": 6
+    }
+  },
+  "invalid": {
+    "http": 502,
+    "request": {
+      "caseNumber": 6,
+      "flow": {
+        "id": "@week5.generated/W5_b4742842bd7c4b7191ebea356b572969",
+        "name": "W5_b4742842bd7c4b7191ebea356b572969",
+        "type": "flow",
+        "title": "案例 6 · arc186_d",
+        "params": [
+          {
+            "name": "structure",
+            "type": "String",
+            "notnull": true
+          },
+          {
+            "name": "expected",
+            "type": "String",
+            "notnull": true
+          },
+          {
+            "name": "experience",
+            "type": "String",
+            "notnull": true
+          }
+        ],
+        "results": [
+          {
+            "name": "baselineReceipt",
+            "type": "String",
+            "notnull": true
+          },
+          {
+            "name": "candidateReceipt",
+            "type": "String",
+            "notnull": true
+          },
+          {
+            "name": "verification",
+            "type": "String",
+            "notnull": true
+          }
+        ],
+        "nodes": [
+          {
+            "id": "WEEK5_RUN_BASELINE",
+            "type": "flow",
+            "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_RUN_BASELINE",
+            "title": "运行原程序",
+            "params": [
+              {
+                "name": "structure",
+                "type": "String",
+                "notnull": true
+              }
+            ],
+            "results": [
+              {
+                "name": "baselineReceipt",
+                "type": "String",
+                "notnull": true
+              }
+            ]
+          },
+          {
+            "id": "WEEK5_VERIFY",
+            "type": "flow",
+            "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_VERIFY",
+            "title": "复核输出",
+            "params": [
+              {
+                "name": "baselineReceipt",
+                "type": "String",
+                "notnull": true
+              },
+              {
+                "name": "candidateReceipt",
+                "type": "String",
+                "notnull": true
+              },
+              {
+                "name": "expected",
+                "type": "String",
+                "notnull": true
+              }
+            ],
+            "results": [
+              {
+                "name": "verification",
+                "type": "String",
+                "notnull": true
+              }
+            ]
+          },
+          {
+            "id": "WEEK5_RUN_CANDIDATE",
+            "type": "flow",
+            "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_RUN_CANDIDATE",
+            "title": "运行修订",
+            "params": [
+              {
+                "name": "structure",
+                "type": "String",
+                "notnull": true
+              }
+            ],
+            "results": [
+              {
+                "name": "candidateReceipt",
+                "type": "String",
+                "notnull": true
+              }
+            ]
+          },
+          {
+            "id": "WEEK5_SUMMARIZE",
+            "type": "flow",
+            "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_SUMMARIZE",
+            "title": "生成摘要",
+            "params": [
+              {
+                "name": "verification",
+                "type": "String",
+                "notnull": true
+              }
+            ],
+            "results": [
+              {
+                "name": "summary",
+                "type": "String",
+                "notnull": true
+              }
+            ]
+          }
+        ],
+        "routes": [
+          {
+            "source": "start",
+            "target": "WEEK5_RUN_BASELINE",
+            "condition": "true"
+          },
+          {
+            "source": "WEEK5_RUN_BASELINE",
+            "target": "WEEK5_VERIFY",
+            "condition": "true"
+          },
+          {
+            "source": "WEEK5_VERIFY",
+            "target": "WEEK5_RUN_CANDIDATE",
+            "condition": "true"
+          },
+          {
+            "source": "WEEK5_RUN_CANDIDATE",
+            "target": "WEEK5_SUMMARIZE",
+            "condition": "true"
+          },
+          {
+            "source": "WEEK5_SUMMARIZE",
+            "target": "end",
+            "condition": "true"
+          }
+        ]
+      }
+    },
+    "response": {
+      "error": "[Runtime]422 UNPROCESSABLE_ENTITY \"A node input has no matching earlier output\""
+    }
+  }
+}
