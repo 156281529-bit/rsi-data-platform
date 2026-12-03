@@ -1,0 +1,178 @@
+[
+  {
+    "sourceCase": 1,
+    "sourceTask": "abc319_c",
+    "constraintTags": [
+      "numeric-output",
+      "bounded-search"
+    ],
+    "failureTags": [
+      "numeric-precision"
+    ],
+    "skillOrder": [
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_RUN_BASELINE",
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_MATCH_EXPERIENCE",
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_RUN_CANDIDATE",
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_VERIFY",
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_SUMMARIZE"
+    ]
+  },
+  {
+    "sourceCase": 2,
+    "sourceTask": "abc324_f",
+    "constraintTags": [
+      "numeric-output",
+      "graph-order"
+    ],
+    "failureTags": [
+      "numeric-precision",
+      "runtime-cost"
+    ],
+    "skillOrder": [
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_RUN_BASELINE",
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_MATCH_EXPERIENCE",
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_RUN_CANDIDATE",
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_VERIFY",
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_SUMMARIZE"
+    ]
+  },
+  {
+    "sourceCase": 3,
+    "sourceTask": "arc184_c",
+    "constraintTags": [
+      "periodic-state",
+      "bit-pattern"
+    ],
+    "failureTags": [
+      "period-classification"
+    ],
+    "skillOrder": [
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_RUN_BASELINE",
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_MATCH_EXPERIENCE",
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_RUN_CANDIDATE",
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_VERIFY",
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_SUMMARIZE"
+    ]
+  },
+  {
+    "sourceCase": 4,
+    "sourceTask": "abc376_g",
+    "constraintTags": [
+      "graph-order",
+      "global-order"
+    ],
+    "failureTags": [
+      "local-check-insufficient"
+    ],
+    "skillOrder": [
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_RUN_BASELINE",
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_MATCH_EXPERIENCE",
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_RUN_CANDIDATE",
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_VERIFY",
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_SUMMARIZE"
+    ]
+  },
+  {
+    "sourceCase": 5,
+    "sourceTask": "arc186_c",
+    "constraintTags": [
+      "global-order",
+      "capacity-constraint"
+    ],
+    "failureTags": [
+      "local-check-insufficient"
+    ],
+    "skillOrder": [
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_RUN_BASELINE",
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_MATCH_EXPERIENCE",
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_RUN_CANDIDATE",
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_VERIFY",
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_SUMMARIZE"
+    ]
+  },
+  {
+    "sourceCase": 6,
+    "sourceTask": "arc186_d",
+    "constraintTags": [
+      "sequential-state",
+      "tree-state"
+    ],
+    "failureTags": [
+      "transition-boundary"
+    ],
+    "skillOrder": [
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_RUN_BASELINE",
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_MATCH_EXPERIENCE",
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_RUN_CANDIDATE",
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_VERIFY"
+    ]
+  },
+  {
+    "sourceCase": 7,
+    "sourceTask": "arc186_e",
+    "constraintTags": [
+      "sequential-state",
+      "string-queries"
+    ],
+    "failureTags": [
+      "transition-boundary"
+    ],
+    "skillOrder": [
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_RUN_BASELINE",
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_MATCH_EXPERIENCE",
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_RUN_CANDIDATE",
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_VERIFY"
+    ]
+  },
+  {
+    "sourceCase": 8,
+    "sourceTask": "arc188_d",
+    "constraintTags": [
+      "global-pairing",
+      "cycle-constraint"
+    ],
+    "failureTags": [
+      "local-check-insufficient"
+    ],
+    "skillOrder": [
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_RUN_BASELINE",
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_MATCH_EXPERIENCE",
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_RUN_CANDIDATE",
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_VERIFY"
+    ]
+  },
+  {
+    "sourceCase": 9,
+    "sourceTask": "3638",
+    "constraintTags": [
+      "sequential-state",
+      "frequency-constraint"
+    ],
+    "failureTags": [
+      "local-check-insufficient"
+    ],
+    "skillOrder": [
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_RUN_BASELINE",
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_MATCH_EXPERIENCE",
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_RUN_CANDIDATE",
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_VERIFY"
+    ]
+  },
+  {
+    "sourceCase": 10,
+    "sourceTask": "arc195_d",
+    "constraintTags": [
+      "sequential-state",
+      "global-order"
+    ],
+    "failureTags": [
+      "missing-cost"
+    ],
+    "skillOrder": [
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_RUN_BASELINE",
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_MATCH_EXPERIENCE",
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_RUN_CANDIDATE",
+      "@com.horsecoder.common.whuTalent.dataTesting.core/WEEK5_VERIFY"
+    ]
+  }
+]
